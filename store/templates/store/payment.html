@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Payment</title>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <style>
+        body { background: linear-gradient(135deg,#6a11cb,#2575fc); color:white; font-family:Arial; text-align:center; padding-top:100px; }
+        .pay-btn { padding:15px 30px; font-size:18px; border:none; border-radius:8px; background: linear-gradient(45deg,#ff416c,#ff4b2b); color:white; cursor:pointer; }
+    </style>
+</head>
+<body>
+    <h2>Order #{{ order.id }}</h2>
+    <p>Total Amount: ₹{{ order.total }}</p>
+    <button class="pay-btn" id="rzp-button">Pay Now</button>
+
+    <script>
+        var options = {
+            "key": "{{ razorpay_key }}",
+            "amount": "{{ payment.amount }}",
+            "currency": "INR",
+            "name": "E-Shop Demo",
+            "description": "Order #{{ order.id }}",
+            "order_id": "{{ payment.id }}",
+            "handler": function (response){
+                alert("Payment Successful! Razorpay Payment ID: " + response.razorpay_payment_id);
+                window.location.href = "/invoice/{{ order.id }}/";  // redirect to PDF invoice
+            },
+            "theme": { "color": "#6a11cb" }
+        };
+
+        var rzp1 = new Razorpay(options);
+        document.getElementById('rzp-button').onclick = function(e){
+            rzp1.open();
+            e.preventDefault();
+        }
+    </script>
+</body>
+</html>

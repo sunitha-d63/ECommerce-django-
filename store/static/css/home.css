@@ -1,0 +1,35 @@
+body {
+  background: linear-gradient(135deg, #c0f7eb, #eda6f0);
+  color: white;
+  min-height: 100vh;
+}
+.card {
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  border-radius: 15px;
+  transition: transform 0.3s;
+}
+.card:hover {
+  transform: translateY(-5px);
+}
+.card-img-top {
+    width: 100% !important;   
+    height: 300px !important;    
+    object-fit: cover !important;
+    border-radius: 10px !important;
+}
+
+.btn-buy {
+  background: linear-gradient(45deg, #ff416c, #ff4b2b);
+  color: white;
+  border: none;
+  width: 100%;
+}
+.cart-badge {
+  position: absolute;
+  top: 5px;
+  right: 10px;
+}
+.navbar-custom {
+  background: linear-gradient(90deg, #eda6f0, #c0f7eb);
+}

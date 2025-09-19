@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice</title>
+ <link rel="stylesheet" href="{% static 'css/invoice.css' %}">
+</head>
+<body>
+    <div class="invoice-box">
+        <h2>GST Invoice #{{ order.id }}</h2>
+        <p><strong>Name:</strong> {{ order.name }}</p>
+        <p><strong>Email:</strong> {{ order.email }}</p>
+        <p><strong>Phone:</strong> {{ order.phone }}</p>
+        <p><strong>Address:</strong> {{ order.address }}, {{ order.city }}, {{ order.state }} - {{ order.zip_code }}</p>
+        <table>
+            <tr>
+                <th>Product</th><th>Quantity</th><th>Price</th>
+            </tr>
+            {% for item in order.orderitem_set.all %}
+            <tr>
+                <td>{{ item.product.name }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>₹{{ item.price }}</td>
+            </tr>
+            {% endfor %}
+            <tr class="total-row">
+                <td colspan="2">Total</td>
+                <td>₹{{ order.total }}</td>
+            </tr>
+        </table>
+    </div>
+</body>
+</html>
